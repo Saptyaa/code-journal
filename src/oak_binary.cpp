@@ -1,83 +1,175 @@
-//Mendemonstrasikan pohon biner
-#include<iostream>
-#include<stack>
-#include<conio.h>
+#include <iostream>
+#include <stack>
+#include <conio.h>
 using namespace std;
 
 class Simpul
 {
-    public:
-        int iData;
-        double dData;
-        Simpul* pAnakKiri;
-        Simpul* pAnakKanan;
+public:
+    int iData;
+    double dData;
+    Simpul *pAnakKiri;
+    Simpul *pAnakKanan;
 
-        //konstruktor
+    Simpul() : iData(0), dData(0.0), pAnakKiri(NULL), pAnakKanan(NULL)
+    {
+    }
 
-        Simpul() : iData(0), dData(0.0), pAnakKiri(NULL), pAnakKanan(NULL)
-        { }
-        
-        ~Simpul ()
-        { cout << "X-" << iData << " "; }
+    ~Simpul()
+    {
+        cout << "X-" << iData << " ";
+    }
 
-        void tampilSimpul()
-        {
-            cout << "{" << iData << ", " << dData << "} ";
-        }
+    void tampilSimpul()
+    {
+        cout << "{" << iData << ", " << dData << "} ";
+    }
 };
 
 class Pohon
 {
-    private:
-        Simpul* pAkar;
+private:
+    Simpul *pAkar;
 
-    public:
-        Pohon() : pAkar(NULL)
-        { }
+public:
+    Pohon() : pAkar(NULL)
+    {
+    }
 
-        Simpul* cari(int kunci)
+    Simpul *cari(int kunci)
+    {
+        Simpul *pSkrg = pAkar;
+        while (pSkrg->iData != kunci)
         {
-            Simpul* pSkrg = pAkar;
-            while(pSkrg->iData != kunci)
-            {
-                if(kunci < pSkrg->iData)
-                    pSkrg = pSkrg->pAnakKiri;
-                else //atau ke kanan
-                    pSkrg = pSkrg->pAnakKanan;
-                
-                if(pSkrg == NULL)
-                    return NULL;
-            }
+            if (kunci < pSkrg->iData)
+                pSkrg = pSkrg->pAnakKiri;
+            else // atau ke kanan
+                pSkrg = pSkrg->pAnakKanan;
 
-                return pSkrg;
-        } //akhir cari ()
+            if (pSkrg == NULL)
+                return NULL;
+        }
 
-        void sisip(int id, double dd)
+        return pSkrg;
+    } // akhir cari ()
+
+    void sisip(int id, double dd)
+    {
+        Simpul *SimpulBaru = new Simpul;
+        SimpulBaru->iData = id;
+        SimpulBaru->dData = dd;
+
+        if (pAkar == NULL)
+            pAkar = SimpulBaru;
+        else // akar ditempati
         {
-            Simpul* SimpulBaru = new Simpul;
-            SimpulBaru->iData = id;
-            SimpulBaru->dData = dd;
-
-            if(pAkar==NULL)
-                pAkar = SimpulBaru;
-            else // akar ditempati
+            Simpul *pSkrg = pAkar;
+            Simpul *pInduk;
+            while (true)
             {
-                Simpul* pSkrg = pAkar;
-                Simpul* pInduk;
-                while(true)
+                pInduk = pSkrg;
+                if (id < pSkrg->iData) // ke kiri?
                 {
-                    pInduk = pSkrg;
-                    if(id < pSkrg->iData)
+                    pSkrg = pSkrg->pAnakKiri;
+                    if (pSkrg == NULL)
                     { // sisip di kiri
                         pInduk->pAnakKiri = SimpulBaru;
                         return;
                     }
-                } //akhir if ke kiri
+                }
 
-                else //atau ke
+                else // atau ke kanan?
                 {
+                    pSkrg = pSkrg->pAnakKanan;
+                    if (pSkrg == NULL) // jika di akhir
+                    {
+                        // sisip di kanan
+                        pInduk->pAnakKanan = SimpulBaru;
+                        return;
+                    }
+                }
+            } // akhir while
+        } // akhir else tidak di akar
+    }
 
+    void jelajah(int tipeJelajah)
+    {
+        switch (tipeJelajah)
+        {
+        case 1:
+            cout << "\nPenjelajahan Preorder: ";
+            preOrder(pAkar);
+            break;
+        case 2:
+            cout << "\nPenjelajahan Inorder: ";
+            inOrder(pAkar);
+            break;
+        case 3:
+            cout << "\nPenjelajahan Postorder: ";
+            postOrder(pAkar);
+            break;
+        }
+        cout << endl;
+    }
+
+    void preOrder(Simpul *pAkarLokal)
+    {
+        if (pAkarLokal != NULL)
+        {
+            cout << pAkarLokal->iData << " ";
+            preOrder(pAkarLokal->pAnakKiri);
+            preOrder(pAkarLokal->pAnakKanan);
+        }
+    }
+
+    void inOrder(Simpul *pAkarLokal)
+    {
+        if (pAkarLokal != NULL)
+        {
+            inOrder(pAkarLokal->pAnakKiri);
+            cout << pAkarLokal->iData << " ";
+            inOrder(pAkarLokal->pAnakKanan);
+        }
+    }
+
+    void postOrder(Simpul *pAkarLokal)
+    {
+        if (pAkarLokal != NULL)
+        {
+            postOrder(pAkarLokal->pAnakKiri);
+            postOrder(pAkarLokal->pAnakKanan);
+            cout << pAkarLokal->iData << " ";
+        }
+    }
+
+    void tampilPohon()
+    {
+        stack<Simpul *> tumpukan;
+        tumpukan.push(pAkar);
+        int jumSpasi = 32;
+        bool apaBarisKosong = false;
+        cout << "......................................";
+        cout << endl;
+
+        while (apaBarisKosong == false)
+        {
+            stack<Simpul *> tumpukanLokal;
+            apaBarisKosong = true;
+
+            for (int j = 0; j < jumSpasi; j++)
+                cout << " ";
+
+            while (tumpukan.empty() == false)
+            {
+                Simpul *temp = tumpukan.top();
+                tumpukan.pop();
+
+                if (temp != NULL)
+                {
+                    cout << temp->iData;
+                    tumpukanLokal.push(temp->pAnakKiri);
                 }
             }
         }
+    }
 };

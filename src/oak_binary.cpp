@@ -170,8 +170,8 @@ public:
                     tumpukanLokal.push(temp->pAnakKiri);
                     tumpukanLokal.push(temp->pAnakKanan);
 
-                    if(temp->pAnakKiri !=NULL || temp->pAnakKanan !=NULL)
-                    apaBarisKosong = false;
+                    if (temp->pAnakKiri != NULL || temp->pAnakKanan != NULL)
+                        apaBarisKosong = false;
                 }
 
                 else
@@ -181,60 +181,106 @@ public:
                     tumpukanLokal.push(NULL);
                 }
 
-                for(int j=0; j<jumSpasi*2-2; j++)
-                cout << " ";
+                for (int j = 0; j < jumSpasi * 2 - 2; j++)
+                    cout << " ";
             }
 
             cout << endl;
             jumSpasi /= 2;
 
-            while(tumpukanLokal.empty()==false)
+            while (tumpukanLokal.empty() == false)
             {
-                tumpukan.push( tumpukanLokal.top() );
+                tumpukan.push(tumpukanLokal.top());
                 tumpukanLokal.pop();
             }
         }
         cout << "........................................";
         cout << endl;
-    } //akhir tampian
+    } // akhir tampian
 
     void hapus()
-        { hapusRekursif(pAkar); } //mulai dari akar
-
-    void hapusRekursif(Simpul* pAkarLokal)
     {
-        if(pAkarLokal !=NULL)
+        hapusRekursif(pAkar);
+    } // mulai dari akar
+
+    void hapusRekursif(Simpul *pAkarLokal)
+    {
+        if (pAkarLokal != NULL)
         {
             hapusRekursif(pAkarLokal->pAnakKiri);
             hapusRekursif(pAkarLokal->pAnakKanan);
             delete pAkarLokal;
         }
     }
-}; //end
+}; // akhir kelas
 
-    int main()
+int main()
+{
+    int nilai;
+    char pilihan = NULL;
+    Simpul *ditemukan;
+
+    Pohon pohon;
+    pohon.sisip(50, 5.0);
+    pohon.sisip(25, 2.5);
+    pohon.sisip(75, 7.5);
+    pohon.sisip(12, 1.2);
+    pohon.sisip(37, 3.7);
+    pohon.sisip(43, 4.3);
+    pohon.sisip(30, 3.0);
+    pohon.sisip(33, 3.3);
+    pohon.sisip(87, 8.7);
+    pohon.sisip(93, 9.3);
+    pohon.sisip(97, 9.7);
+
+    while (pilihan != 'k') // interaksi
     {
-        int nilai;
-        char pilihan = NULL;
-        Simpul* ditemukan;
+        cout << "Masukkan huruf pertama dari ";
+        cout << "tampil, sisip, cari, jelajah, atau keluar: ";
+        cin >> pilihan;
 
-        Pohon pohon;
-        pohon.sisip(50, 5.0);
-        pohon.sisip(25, 2.5);
-        pohon.sisip(75, 7.5);
-        pohon.sisip(12, 1.2);
-        pohon.sisip(37, 3.7);
-        pohon.sisip(43, 4.3);
-        pohon.sisip(30, 3.0);
-        pohon.sisip(33, 3.3);
-        pohon.sisip(87, 8.7);
-        pohon.sisip(93, 9.3);
-        pohon.sisip(97, 9.7);
-
-        while(pilihan != 'k') //interaksi
+        switch (pilihan)
         {
-            cout << "masukkan huruf pertama dari    ";
-            cout << "tampil, sisip, cari, jelajah, atau keluar: ";
-            cin >> pilihan;
-        }
+        case 't':
+            pohon.tampilPohon();
+            break;
+
+        case 's': // menyisipkan simpul
+            cout << "Masukkan nilai yang akan disisipkan: ";
+            cin >> nilai;
+            pohon.sisip(nilai, nilai + 0.9);
+            break;
+
+        case 'c': // mencari
+            cout << "Masukkan nilai yang akan dicari: ";
+            cin >> nilai;
+            ditemukan = pohon.cari(nilai);
+
+            if (ditemukan != NULL)
+            {
+                cout << "Ditemukan: ";
+                ditemukan->tampilSimpul();
+                cout << endl;
+            }
+            else
+                cout << "Tidak ditemukan" << nilai << endl;
+            break;
+
+        case 'j': // menjelajah Pohon
+            cout << "Masukkan tipe jelajah (1 = preorder, " << "2 = inorder, 3 = postorder) : ";
+            cin >> nilai;
+            pohon.jelajah(nilai);
+            break;
+
+        case 'k': // keluar
+            pohon.hapus();
+            cout << endl;
+            break;
+
+        default:
+            cout << "Entri tak valid\n";
+        } // akhir
     }
+    getch();
+    return 0;
+}

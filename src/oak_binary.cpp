@@ -168,8 +168,73 @@ public:
                 {
                     cout << temp->iData;
                     tumpukanLokal.push(temp->pAnakKiri);
+                    tumpukanLokal.push(temp->pAnakKanan);
+
+                    if(temp->pAnakKiri !=NULL || temp->pAnakKanan !=NULL)
+                    apaBarisKosong = false;
                 }
+
+                else
+                {
+                    cout << "--";
+                    tumpukanLokal.push(NULL);
+                    tumpukanLokal.push(NULL);
+                }
+
+                for(int j=0; j<jumSpasi*2-2; j++)
+                cout << " ";
+            }
+
+            cout << endl;
+            jumSpasi /= 2;
+
+            while(tumpukanLokal.empty()==false)
+            {
+                tumpukan.push( tumpukanLokal.top() );
+                tumpukanLokal.pop();
             }
         }
+        cout << "........................................";
+        cout << endl;
+    } //akhir tampian
+
+    void hapus()
+        { hapusRekursif(pAkar); } //mulai dari akar
+
+    void hapusRekursif(Simpul* pAkarLokal)
+    {
+        if(pAkarLokal !=NULL)
+        {
+            hapusRekursif(pAkarLokal->pAnakKiri);
+            hapusRekursif(pAkarLokal->pAnakKanan);
+            delete pAkarLokal;
+        }
     }
-};
+}; //end
+
+    int main()
+    {
+        int nilai;
+        char pilihan = NULL;
+        Simpul* ditemukan;
+
+        Pohon pohon;
+        pohon.sisip(50, 5.0);
+        pohon.sisip(25, 2.5);
+        pohon.sisip(75, 7.5);
+        pohon.sisip(12, 1.2);
+        pohon.sisip(37, 3.7);
+        pohon.sisip(43, 4.3);
+        pohon.sisip(30, 3.0);
+        pohon.sisip(33, 3.3);
+        pohon.sisip(87, 8.7);
+        pohon.sisip(93, 9.3);
+        pohon.sisip(97, 9.7);
+
+        while(pilihan != 'k') //interaksi
+        {
+            cout << "masukkan huruf pertama dari    ";
+            cout << "tampil, sisip, cari, jelajah, atau keluar: ";
+            cin >> pilihan;
+        }
+    }
